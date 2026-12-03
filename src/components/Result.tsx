@@ -144,7 +144,7 @@ export default function Result({ onNavigate }: ResultProps) {
 
         const spotsInterval = setInterval(() => {
             setSpotsLeft(prev => {
-                if (prev > 15) {
+                if (prev > 3) {
                     const newSpots = prev - 1;
                     storage.setSpotsLeft(newSpots);
                     ga4Tracking.spotsUpdated(newSpots);
@@ -152,7 +152,7 @@ export default function Result({ onNavigate }: ResultProps) {
                 }
                 return prev;
             });
-        }, 45000);
+        }, 180000); // 02/12: revisiones caem 1 a cada 3 min (era 45 s)
 
         const buyingInterval = setInterval(() => {
             setPeopleBuying(prev => {
